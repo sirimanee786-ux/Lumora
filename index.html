@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMORA — Your Personal Study Space</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><div class="brand-name">LUMORA</div><small>Your personal study space</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+    <button data-page="schedule"><span class="ico">▦</span>Study Schedule</button>
+    <button data-page="tasks"><span class="ico">☑</span>Task Manager</button>
+    <button data-page="tracker"><span class="ico">◷</span>Study Tracker</button>
+    <button data-page="focus"><span class="ico">◉</span>Focus Zone</button>
+    <button data-page="exams"><span class="ico">✧</span>Exam Countdown</button>
+    <button data-page="progress"><span class="ico">↗</span>My Progress</button>
+  </nav>
+  <div class="side-note">“Small steps every day<br>lead to big dreams.” ✨<br><br>Make today count.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">YOUR PERSONAL STUDY SPACE</div><h1 class="h1" id="pageTitle">Dashboard</h1></div><div class="top-right"><select id="languageSelect" aria-label="Language" onchange="setLanguage(this.value)" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)"><option value="th">ไทย</option><option value="en">English</option></select><div class="date-pill" id="todayDate"></div><button class="btn small" id="addTaskTop" onclick="navigate('tasks')">＋ เพิ่มงาน</button></div></header>
+<section class="page active" id="home">
+  <div class="hero"><div><h2>Good day, learner! ✨</h2><p>Plan your day. Illuminate your future.</p><p style="margin-top:12px;font-size:12px">One step at a time — you're doing great.</p></div><div class="hero-art">☀️📚</div></div>
+  <div class="cards">
+    <div class="stat"><div class="stat-head">Tasks to do <div class="stat-icon">☑</div></div><div class="stat-num" id="todoCount">0</div><div class="stat-foot">tasks remaining</div></div>
+    <div class="stat"><div class="stat-head">Completed <div class="stat-icon" style="background:var(--green)">✓</div></div><div class="stat-num" id="doneCount">0</div><div class="stat-foot">tasks completed</div></div>
+    <div class="stat"><div class="stat-head">Study time <div class="stat-icon" style="background:var(--blue)">◷</div></div><div class="stat-num" id="studyHours">0m</div><div class="stat-foot">logged this session</div></div>
+    <div class="stat"><div class="stat-head">Next exam <div class="stat-icon" style="background:var(--peach)">✧</div></div><div class="stat-num" id="nextExam">—</div><div class="stat-foot">days to go</div></div>
+  </div>
+  <div class="content-grid"><div class="panel"><div class="panel-title"><h3>Today's tasks</h3><button class="small-link" onclick="navigate('tasks')">View all →</button></div><div class="task-list" id="homeTasks"></div><div style="margin-top:16px"><div class="panel-title"><h3>Weekly progress</h3><span id="percent">0%</span></div><div class="progress-track"><div class="progress-fill" id="overallFill"></div></div></div></div>
+  <div><div class="panel"><div class="panel-title"><h3>My week</h3><span class="small-link">7 days</span></div><div class="week" id="week"></div></div><div class="panel"><div class="panel-title"><h3>Upcoming exams</h3><button class="small-link" onclick="navigate('exams')">Manage →</button></div><div id="homeExams"></div></div></div></div>
+</section>
+<section class="page" id="schedule"><div class="panel">
+<div class="panel-title"><h3 id="scheduleHeading">ตารางเรียนประจำสัปดาห์</h3><span class="eyebrow" id="scheduleHint">คลิกวิชาเพื่อแก้ไข และคลิกเวลาเพื่อเปลี่ยนเวลา</span></div>
+<div class="form-row" style="align-items:center"><button class="btn" id="addPeriodBtn" onclick="addPeriod()">＋ เพิ่มคาบเรียน</button><button class="btn secondary" id="resetScheduleBtn" onclick="resetSchedule()">คืนค่าตารางตัวอย่าง</button></div>
+<div style="overflow-x:auto"><table class="schedule"><thead><tr id="scheduleHead"><th>เวลา</th><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัสบดี</th><th>ศุกร์</th><th></th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+<p class="eyebrow" id="scheduleTip" style="margin-top:14px">คลิกชื่อวิชาเพื่อแก้ไข • คลิกเวลาเพื่อเปลี่ยนเวลา • ข้อมูลจะบันทึกไว้ในอุปกรณ์นี้</p>
+</div></section>
+<section class="page" id="tasks"><div class="panel"><div class="panel-title"><h3>Task manager</h3><span class="eyebrow">Add, check & remove tasks</span></div><div class="form-row"><input id="taskInput" placeholder="What do you need to do?" maxlength="120"><select id="taskPriority"><option value="high">High priority</option><option value="medium" selected>Medium</option><option value="low">Low priority</option></select><input id="taskDue" type="date"><button class="btn" onclick="addTask()">Add task</button></div><div id="taskList" class="task-list"></div></div></section>
+<section class="page" id="tracker"><div class="panel"><div class="panel-title"><h3>Study tracker</h3><span class="eyebrow">Log a study session</span></div><div class="form-row"><input id="studySubject" placeholder="Subject / topic"><input id="studyMinutes" type="number" min="1" max="600" placeholder="Minutes"><button class="btn" onclick="logStudy()">Log session</button></div><div class="cards" style="grid-template-columns:repeat(2,1fr)"><div class="stat"><div class="stat-head">Total minutes</div><div class="stat-num" id="totalMinutes">0</div></div><div class="stat"><div class="stat-head">Sessions logged</div><div class="stat-num" id="sessionCount">0</div></div></div><div id="studyLogs" class="task-list"></div></div></section>
+<section class="page" id="focus"><div class="panel timer-wrap"><div class="eyebrow">POMODORO TIMER</div><h3>Focus on one thing at a time.</h3><div class="timer" id="timerDisplay">25:00</div><div class="eyebrow" id="timerMode">FOCUS SESSION</div><div class="timer-controls"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn secondary" onclick="resetTimer()">Reset</button></div><div class="timer-controls"><button class="btn secondary small" onclick="setTimer(25,'Focus')">25 min focus</button><button class="btn secondary small" onclick="setTimer(5,'Break')">5 min break</button><button class="btn secondary small" onclick="setTimer(15,'Break')">15 min break</button></div><div class="quote">Put your phone away, take a deep breath, and give this moment your attention. 🌿</div></div></section>
+<section class="page" id="exams"><div class="panel"><div class="panel-title"><h3>Exam countdown</h3><span class="eyebrow">Stay ready, not rushed</span></div><div class="form-row"><input id="examName" placeholder="Exam name / subject"><input id="examDate" type="date"><button class="btn" onclick="addExam()">Add exam</button></div><div id="examList"></div></div></section>
+<section class="page" id="progress"><div class="panel"><div class="panel-title"><h3>My progress</h3><span class="eyebrow">Your growth at a glance</span></div><div class="cards"><div class="stat"><div class="stat-head">Tasks completed</div><div class="stat-num" id="progDone">0</div></div><div class="stat"><div class="stat-head">Completion rate</div><div class="stat-num" id="progRate">0%</div></div><div class="stat"><div class="stat-head">Study minutes</div><div class="stat-num" id="progMin">0</div></div><div class="stat"><div class="stat-head">Study sessions</div><div class="stat-num" id="progSessions">0</div></div></div><div class="panel-title"><h3>Task completion</h3></div><div class="progress-track"><div class="progress-fill" id="progFill"></div></div><div style="margin:18px 0" id="subjectBars"></div><div class="quote">Progress isn't always big. Sometimes showing up and trying again is the win. ✨</div></div></section>
+</main>
+</div>
+<div class="mobile-nav">
+<button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="schedule"><span>▦</span>Schedule</button><button data-page="tasks"><span>☑</span>Tasks</button><button data-page="tracker"><span>◷</span>Tracker</button><button data-page="focus"><span>◉</span>Focus</button><button data-page="exams"><span>✧</span>Exams</button><button data-page="progress"><span>↗</span>Progress</button>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
